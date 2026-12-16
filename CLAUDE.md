@@ -28,6 +28,8 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
 
 ## スタイル
 
-- Panda CSS の `css()`・`cva()`・`sva()` で書き、`#styled-system/css` から読む
+- Panda CSS の `css()`・`cva()`・`sva()` で書き、`#styled-system/css` から読む。仕組みとトークンの決まりは `docs/02-panda-css.md`
+- 色・角丸・影などは semantic tokens（`apps/web/src/client/styles/tokens/`）の役割の名前だけを使う。`gray.900` のような preset-panda のパレットを部品に直に書かない
+- `strictTokens` が効いているので、トークンのある属性に生の値を書くと型エラーになる。`[値]` の逃げ道は最後の手段で、同じ値を 2 か所以上で使うなら semantic tokens に足す
 - Panda の JSX 部品（`jsxFramework`）は使わない。Solid 1 を前提にしていて Solid 2 と合わない
 - 部品の振る舞いは UI SDK（`@ui-sdk/solid`）に任せ、状態は UI SDK が付ける `data-*` 属性でスタイルを切り替える。属性の一覧は `node_modules/@ui-sdk/solid/docs/components/<部品>.md` にある

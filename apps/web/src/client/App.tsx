@@ -4,7 +4,7 @@ import { Loading } from "solid-js";
 import { UserSearchPage } from "#/client/components/pages/UserSearch/index.tsx";
 import { css } from "#styled-system/css";
 
-const fallbackClass = css({ p: "10", textAlign: "center", color: "gray.500" });
+const fallbackClass = css({ p: "10", textAlign: "center", color: "fg.subtle" });
 
 export const App = () => {
   // コンテキストに置く値は、コンポーネントの中で作る（Solid 2 の推奨。サーバーで描くときにリクエストをまたがない）

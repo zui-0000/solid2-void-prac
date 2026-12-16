@@ -30,8 +30,8 @@ const detailListClass = css({
   columnGap: "6",
   rowGap: "3",
   fontSize: "sm",
-  "& dt": { color: "gray.500" },
-  "& dd": { color: "gray.900" },
+  "& dt": { color: "fg.subtle" },
+  "& dd": { color: "fg" },
 });
 
 // 社員の詳細。開いた行の ID で、サーバーから 1 人分を取り直して出す
@@ -71,7 +71,7 @@ const UserDetail = (props: { id: UserId }) => {
               <dt>メール</dt>
               <dd>
                 <a
-                  class={css({ color: "blue.700", textDecoration: "underline" })}
+                  class={css({ color: "accent.link", textDecoration: "underline" })}
                   href={`mailto:${user().email}`}
                 >
                   {user().email}

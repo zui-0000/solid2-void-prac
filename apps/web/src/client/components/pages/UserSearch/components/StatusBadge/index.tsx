@@ -11,14 +11,14 @@ const badgeRecipe = cva({
     py: "0.5",
     fontSize: "xs",
     fontWeight: "medium",
-    borderRadius: "full",
+    borderRadius: "badge",
     whiteSpace: "nowrap",
   },
   variants: {
     status: {
-      active: { bg: "green.100", color: "green.800" },
-      onLeave: { bg: "amber.100", color: "amber.800" },
-      retired: { bg: "gray.200", color: "gray.700" },
+      active: { bg: "status.active.bg", color: "status.active.fg" },
+      onLeave: { bg: "status.onLeave.bg", color: "status.onLeave.fg" },
+      retired: { bg: "status.retired.bg", color: "status.retired.fg" },
     },
   },
 });

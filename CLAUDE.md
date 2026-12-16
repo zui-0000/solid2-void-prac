@@ -1,4 +1,4 @@
-# solid-user-search-prac
+# solid2-void-prac
 
 Solid 2 を中心にした構成が実際に動くかを確かめる、検証用のリポジトリ。お題は社内システムによくある社員検索。pnpm のモノレポで、ツールチェーンは Vite+（`vp`）を使う。構成は ai-chat-prac にそろえている。
 

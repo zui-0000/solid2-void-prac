@@ -1,0 +1,95 @@
+packages:
+  - apps/*
+  - packages/*
+
+# インストール時にスクリプトを実行してよいパッケージ
+# - workerd: ローカルで Worker を動かす Cloudflare のランタイム
+# - @parcel/watcher: Panda の CLI が使う。OS ごとのビルド済みバイナリを別パッケージで配り、
+#   スクリプトは npm_config_build_from_source=true のときだけソースからビルドするので、要らない
+allowBuilds:
+  "@parcel/watcher": false
+  esbuild: true
+  sharp: true
+  workerd: true
+
+# 依存の版は catalog で一元管理し、各 package.json には "catalog:" と書く。
+# vite・vite-plus・vitest は vp migrate が管理するので、手で変えない
+catalogMode: prefer
+# vp add で版を固定して書く（^ を付けない）。版が動くのを、上げたときだけにするため
+savePrefix: ""
+
+catalog:
+  "@commitlint/cli": 21.3.0
+  "@commitlint/config-conventional": 21.3.0
+  "@commitlint/types": 21.3.0
+  "@orpc/client": 1.17.3
+  "@orpc/contract": 1.17.3
+  "@orpc/server": 1.17.3
+  "@orpc/tanstack-query": 1.17.3
+  "@pandacss/dev": 2.7.0
+  "@pandacss/preset-base": 2.7.0
+  "@pandacss/preset-panda": 2.7.0
+  "@pandacss/vite": 2.7.0
+  "@solidjs/vite-plugin": 3.0.1
+  "@solidjs/web": 2.0.5
+  # Solid 2 に対応した版は RC だけ（latest の 5.x は Solid 1 用）
+  "@tanstack/solid-query": 6.0.0-rc.6
+  "@types/node": 26.6.12
+  # beta。Solid 2 専用（Solid 1 は非対応）
+  "@ui-sdk/core": 0.1.0-beta.25
+  "@ui-sdk/solid": 0.1.0-beta.25
+  solid-js: 2.0.5
+  # Vite+ が持つ tsrs と同じ版にそろえる（npm view vite-plus@<版> dependencies.tsrs）
+  tsrs: 7.1.0-rc.1
+  typescript: 7.0.2
+  valibot: 1.6.0
+  # vite-plus-core の版のパッチは、中の Vite のパッチの 1000 倍に連番を足したもの
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vite-plus: 1.10.0
+  void: 1.16.0
+  vitest: 5.1.2
+
+overrides:
+  # 依存が読む vite も Vite+ の core にし、Vite が 2 つ入らないようにする
+  vite@*: "catalog:"
+  # 依存と vp test が同じ Vitest を使うようにする
+  vitest@*: "catalog:"
+  # 更新の止まった @esbuild-kit が esbuild を 0.18 に固定するので、drizzle-kit 自身が使う版にそろえる。
+  # @esbuild-kit は transform しか呼ばないので、版が飛んでも動く
+  # TODO: void が drizzle-kit 1.0（@esbuild-kit を使わない）に上げたら外す
+  "@esbuild-kit/core-utils>esbuild": 0.25.12
+
+peerDependencyRules:
+  allowedVersions:
+    # void が使う better-auth は、Solid 向けのクライアント（better-auth/solid）のために solid-js ^1 を optional の peer に持つ。
+    # このリポジトリは better-auth の Solid クライアントを使わないので、Solid 2 との食い違いを許す
+    "better-auth>solid-js": "2"
+
+# pnpm の版は Vite+ が devEngines.packageManager を見て決める。pnpm 自身には切り替えさせない
+pmOnFail: ignore
+
+# 1 つの版でワークスペース全体の範囲を満たせるなら、その版にまとめる
+autoDedupe: true
+
+# サプライチェーン攻撃への備え。公開から 1 日たっていない版は入れない
+minimumReleaseAge: 1440
+
+# 以前の版より公開の証明（provenance など）が弱い版は入れない
+trustPolicy: no-downgrade
+# 例外は版まで書き、上げるたびに確かめ直す
+# - tsrs: 最初の仮の版が承認つきの公開だったため、あとの版がどれも証明が弱いと見なされる（ai-chat-prac と同じ理由）
+trustPolicyExclude:
+  - "tsrs@7.1.0-rc.1"
+
+# 依存が配るエージェント向けのスキルは入れない
+permissions:
+  "@pandacss/dev":
+    skills: false
+  "@solidjs/web":
+    skills: false
+  "@ui-sdk/core":
+    skills: false
+  solid-js:
+    skills: false
+  void:
+    skills: false

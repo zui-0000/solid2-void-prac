@@ -1,0 +1,5 @@
+{
+  // エディタがファイルごとに、どの tsconfig で見るかを見つけるための入口。型チェックは各 tsconfig を -p で指定する
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }]
+}

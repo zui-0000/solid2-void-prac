@@ -1,0 +1,19 @@
+{
+  "name": "@user-search/contract",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@orpc/contract": "catalog:",
+    "valibot": "catalog:"
+  },
+  "devDependencies": {
+    "tsrs": "catalog:",
+    "typescript": "catalog:"
+  }
+}

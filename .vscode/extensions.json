@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "VoidZero.vite-plus-extension-pack",
+    "typescriptteam.native-preview",
+    "chakra-ui.panda-css-vscode"
+  ]
+}

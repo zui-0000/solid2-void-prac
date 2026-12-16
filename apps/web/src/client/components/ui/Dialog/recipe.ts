@@ -1,0 +1,52 @@
+import { sva } from "#styled-system/css";
+
+// UI SDK の Dialog の部品ごとのスタイル。開閉のアニメーションは data-starting-style・data-ending-style で書く
+export const dialogRecipe = sva({
+  slots: ["backdrop", "content", "header", "title", "description", "body", "footer", "close"],
+  base: {
+    backdrop: {
+      position: "fixed",
+      inset: "0",
+      bg: "black/40",
+      transition: "opacity 0.15s",
+      "&[data-starting-style], &[data-ending-style]": { opacity: 0 },
+    },
+    content: {
+      position: "fixed",
+      top: "50%",
+      left: "50%",
+      translate: "-50% -50%",
+      w: "min(32rem, calc(100vw - 2rem))",
+      maxH: "calc(100dvh - 2rem)",
+      overflowY: "auto",
+      display: "flex",
+      flexDirection: "column",
+      gap: "5",
+      p: "6",
+      bg: "white",
+      borderRadius: "xl",
+      boxShadow: "2xl",
+      transition: "opacity 0.15s, scale 0.15s",
+      "&[data-starting-style], &[data-ending-style]": { opacity: 0, scale: "0.96" },
+    },
+    header: { display: "flex", flexDirection: "column", gap: "1", pr: "8" },
+    title: { fontSize: "lg", fontWeight: "semibold", color: "gray.900" },
+    description: { fontSize: "sm", color: "gray.600" },
+    body: { display: "flex", flexDirection: "column", gap: "3" },
+    footer: { display: "flex", justifyContent: "flex-end", gap: "2" },
+    close: {
+      position: "absolute",
+      top: "4",
+      right: "4",
+      display: "grid",
+      placeItems: "center",
+      w: "8",
+      h: "8",
+      color: "gray.500",
+      borderRadius: "md",
+      cursor: "pointer",
+      _hover: { bg: "gray.100", color: "gray.900" },
+      "& svg": { w: "4", h: "4" },
+    },
+  },
+});

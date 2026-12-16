@@ -1,0 +1,26 @@
+{
+  "npm.scriptRunner": "vp",
+  // TypeScript 7 には tsserver.js がないので、TypeScript の機能を TypeScript Native Preview の拡張機能に任せる
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "node_modules/typescript",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "oxc.disableNestedConfig": true,
+  "oxc.fmt.disableNestedConfig": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
+  "files.watcherExclude": {
+    "**/dist/**": true,
+    "**/.void/**": true,
+    "**/.wrangler/**": true,
+    "**/.cloudflare/**": true,
+    "**/styled-system/**": true
+  }
+}

@@ -1,0 +1,6 @@
+/* UI SDK が動きに要る CSS（閉じたポップアップを隠すなど）を入れる層を、どの層よりも先に宣言する。
+   先に宣言した層ほど弱いので、Panda のスタイルがいつも勝つ */
+@import "@ui-sdk/core/layer.css";
+
+/* Panda の層の順番。中身は @pandacss/vite が差し込む */
+@layer reset, base, tokens, recipes, utilities;

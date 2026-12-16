@@ -8,7 +8,7 @@ type Props = {
   name: string;
   placeholder?: string;
   value: string;
-  onInput: (value: string) => void;
+  onValueChange: (value: string) => void;
 };
 
 // ラベル付きの 1 行の入力欄
@@ -23,7 +23,8 @@ export const TextField = (props: Props) => {
         type="search"
         placeholder={props.placeholder}
         value={props.value}
-        onInput={(event) => props.onInput(event.currentTarget.value)}
+        // value を渡すと controlled になり、ここで value を更新しないと入力が元に戻される
+        onValueChange={(value) => props.onValueChange(value)}
       />
     </Field>
   );

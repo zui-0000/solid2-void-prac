@@ -30,6 +30,7 @@ catalog:
   "@pandacss/preset-base": 2.7.0
   "@pandacss/preset-panda": 2.7.0
   "@pandacss/vite": 2.7.0
+  "@solidjs/router": 2.0.1
   "@solidjs/vite-plugin": 3.0.1
   "@solidjs/web": 2.0.5
   # Solid 2 に対応した版は RC だけ（latest の 5.x は Solid 1 用）

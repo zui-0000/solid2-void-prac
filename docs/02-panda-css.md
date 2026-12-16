@@ -24,7 +24,7 @@ TS/npm でたとえると、`panda.config.ts` が設計図で、`styled-system/`
 | ------- | ---------------------------------------- | ----------------------------------- |
 | `css()` | その場限りのスタイル                     | 一覧のテーブル                      |
 | `cva()` | 1 つの要素にバリアントを付ける           | `buttonRecipe`（`variant`・`size`） |
-| `sva()` | 複数のパーツにまとめてバリアントを付ける | `comboboxRecipe`・`dialogRecipe`    |
+| `sva()` | 複数のパーツにまとめてバリアントを付ける | `comboboxRecipe`・`textFieldRecipe` |
 
 どれも**アトミック CSS**になる。`bg: "accent"` は `.bg_accent { background: var(--colors-accent) }` という 1 プロパティのクラスになり、同じ指定はどこで書いても 1 回しか出ない。
 

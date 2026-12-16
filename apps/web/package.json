@@ -18,11 +18,13 @@
     "@orpc/server": "catalog:",
     "@orpc/tanstack-query": "catalog:",
     "@solid2-void/contract": "workspace:*",
+    "@solidjs/router": "catalog:",
     "@solidjs/web": "catalog:",
     "@tanstack/solid-query": "catalog:",
     "@ui-sdk/core": "catalog:",
     "@ui-sdk/solid": "catalog:",
-    "solid-js": "catalog:"
+    "solid-js": "catalog:",
+    "valibot": "catalog:"
   },
   "devDependencies": {
     "@pandacss/dev": "catalog:",

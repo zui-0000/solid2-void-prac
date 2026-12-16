@@ -26,6 +26,16 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
 - `solid-js/web` は `@solidjs/web` に、`solid-js/store` は `solid-js` に移った
 - 開発中にコンソールへ出る `[ASYNC_OUTSIDE_LOADING_BOUNDARY]` などの診断は、`node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md` に直し方がある
 
+## ルーティングとデータ
+
+仕組みと理由は `docs/03-routing-and-data.md`。
+
+- ルートは `apps/web/src/client/router.ts` に 1 か所でまとめ、リンクはふつうの `<a href={paths.xxx(...)}>` で書く
+- データは TanStack Query で取る。ルートの `preload` で `queryClient.prefetchQuery()` し、ページの `useQuery` と同じ `queryOptions` を使ってキャッシュのキーをそろえる
+- 取得のエラーは `<Errored>` で受ける。Solid 2 版の solid-query は、失敗したクエリの `data` を読むとエラーを投げるので、`isError` で分けない
+- ルートの `search` スキーマは、項目ごとに `v.fallback` で包む。1 つでもエラーが出ると、router はスキーマごと飛ばして生の文字列を渡す
+- UI SDK の部品に URL の値を渡すときは、`createSignal(() => URL の値)` の手元のシグナルを `value` にし、`onValueChange` で書き換えてから URL に書く
+
 ## スタイル
 
 - Panda CSS の `css()`・`cva()`・`sva()` で書き、`#styled-system/css` から読む。仕組みとトークンの決まりは `docs/02-panda-css.md`

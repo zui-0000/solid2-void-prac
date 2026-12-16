@@ -1,6 +1,6 @@
 import type { UserStatus } from "@solid2-void/contract";
 
-import { statusLabel } from "#/client/components/pages/UserSearch/utils/statusLabel.ts";
+import { statusLabel } from "#/client/utils/userStatus.ts";
 import { cva } from "#styled-system/css";
 
 const badgeRecipe = cva({

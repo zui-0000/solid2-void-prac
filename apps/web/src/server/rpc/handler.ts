@@ -1,5 +1,5 @@
 import { RPCHandler } from "@orpc/server/fetch";
-import { HttpMethod } from "@user-search/contract";
+import { HttpMethod } from "@solid2-void/contract";
 
 type Router = ConstructorParameters<typeof RPCHandler>[0];
 

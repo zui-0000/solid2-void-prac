@@ -1,3 +1,4 @@
+import type { UserId } from "@solid2-void/contract";
 import { useQuery } from "@tanstack/solid-query";
 import {
   Dialog,
@@ -8,7 +9,6 @@ import {
   DialogTitle,
   type createDialogController,
 } from "@ui-sdk/solid/dialog";
-import type { UserId } from "@user-search/contract";
 import { Match, Show, Switch } from "solid-js";
 
 import { orpc } from "#/client/api/orpc.ts";

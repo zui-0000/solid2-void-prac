@@ -1,5 +1,5 @@
 {
-  "name": "@user-search/contract",
+  "name": "@solid2-void/contract",
   "private": true,
   "type": "module",
   "imports": {

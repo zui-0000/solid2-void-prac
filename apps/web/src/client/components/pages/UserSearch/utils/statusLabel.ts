@@ -1,4 +1,4 @@
-import type { UserStatus } from "@user-search/contract";
+import type { UserStatus } from "@solid2-void/contract";
 
 export const statusLabel = {
   active: "在籍",

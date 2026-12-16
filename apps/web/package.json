@@ -17,11 +17,11 @@
     "@orpc/contract": "catalog:",
     "@orpc/server": "catalog:",
     "@orpc/tanstack-query": "catalog:",
+    "@solid2-void/contract": "workspace:*",
     "@solidjs/web": "catalog:",
     "@tanstack/solid-query": "catalog:",
     "@ui-sdk/core": "catalog:",
     "@ui-sdk/solid": "catalog:",
-    "@user-search/contract": "workspace:*",
     "solid-js": "catalog:"
   },
   "devDependencies": {

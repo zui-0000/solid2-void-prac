@@ -121,6 +121,9 @@ importers:
       '@orpc/tanstack-query':
         specifier: 'catalog:'
         version: 1.17.3(@orpc/client@1.17.3)(@tanstack/query-core@5.107.1)
+      '@solid2-void/contract':
+        specifier: workspace:*
+        version: link:../../packages/contract
       '@solidjs/web':
         specifier: 'catalog:'
         version: 2.0.5(solid-js@2.0.5)
@@ -133,9 +136,6 @@ importers:
       '@ui-sdk/solid':
         specifier: 'catalog:'
         version: 0.1.0-beta.25(@solidjs/web@2.0.5(solid-js@2.0.5))(@ui-sdk/core@0.1.0-beta.25)(solid-js@2.0.5)
-      '@user-search/contract':
-        specifier: workspace:*
-        version: link:../../packages/contract
       solid-js:
         specifier: 'catalog:'
         version: 2.0.5

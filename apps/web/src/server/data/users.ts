@@ -1,4 +1,4 @@
-import type { User, UserStatus } from "@user-search/contract";
+import type { User, UserStatus } from "@solid2-void/contract";
 
 import { departments } from "./departments";
 

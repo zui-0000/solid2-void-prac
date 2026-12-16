@@ -1,4 +1,4 @@
-import type { Department } from "@user-search/contract";
+import type { Department } from "@solid2-void/contract";
 
 // 練習用の固定の部署。D1 に移すまでは、ここを正とする
 export const departments = [

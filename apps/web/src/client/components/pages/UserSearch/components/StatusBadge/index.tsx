@@ -1,4 +1,4 @@
-import type { UserStatus } from "@user-search/contract";
+import type { UserStatus } from "@solid2-void/contract";
 
 import { statusLabel } from "#/client/components/pages/UserSearch/utils/statusLabel.ts";
 import { cva } from "#styled-system/css";

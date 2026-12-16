@@ -2,7 +2,7 @@ import { createORPCClient } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import { type ContractRouterClient, inferRPCMethodFromContractRouter } from "@orpc/contract";
 import { createTanstackQueryUtils } from "@orpc/tanstack-query";
-import { contract } from "@user-search/contract";
+import { contract } from "@solid2-void/contract";
 
 const link = new RPCLink({
   url: `${location.origin}/rpc`,

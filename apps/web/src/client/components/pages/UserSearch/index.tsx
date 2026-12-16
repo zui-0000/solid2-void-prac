@@ -1,6 +1,6 @@
+import type { UserId } from "@solid2-void/contract";
 import { keepPreviousData, useQuery } from "@tanstack/solid-query";
 import { createDialogController, DialogTrigger } from "@ui-sdk/solid/dialog";
-import type { UserId } from "@user-search/contract";
 import { createMemo, createSignal, For, Show } from "solid-js";
 
 import { orpc } from "#/client/api/orpc.ts";

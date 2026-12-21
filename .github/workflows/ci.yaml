@@ -25,7 +25,7 @@ jobs:
 
       # Node.js の版は書かない。package.json の devEngines.runtime を読み、手元と同じ版になる
       - id: setup
-        uses: voidzero-dev/setup-vp@v1.22.1
+        uses: voidzero-dev/setup-vp@v1.23.1
         with:
           cache: true
           # lockfile を書き換えずに入れる。lockfile と package.json がずれていたら止まる

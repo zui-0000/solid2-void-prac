@@ -11,13 +11,13 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
 
 | 役割           | 使うもの                                             | 版            |
 | -------------- | ---------------------------------------------------- | ------------- |
-| UI ランタイム  | Solid（`solid-js`・`@solidjs/web`）                  | 2.0.5         |
-| ツールチェーン | Vite+（`vp`）                                        | 1.10.0        |
-| BE の土台      | Void（Cloudflare Workers に 1 つの Worker で載せる） | 1.16.0        |
-| API            | oRPC（契約から作る）と valibot                       | 1.17.3・1.6.0 |
+| UI ランタイム  | Solid（`solid-js`・`@solidjs/web`）                  | 2.0.6         |
+| ツールチェーン | Vite+（`vp`）                                        | 1.11.1        |
+| BE の土台      | Void（Cloudflare Workers に 1 つの Worker で載せる） | 1.18.1        |
+| API            | oRPC（契約から作る）と valibot                       | 1.17.4・1.6.0 |
 | ルーティング   | `@solidjs/router`                                    | 2.0.1         |
 | サーバーの状態 | TanStack Query（`@tanstack/solid-query`）            | 6.0.0-rc.6    |
-| 部品の振る舞い | UI SDK（`@ui-sdk/solid`、ヘッドレス）                | 0.1.0-beta.25 |
+| 部品の振る舞い | UI SDK（`@ui-sdk/solid`、ヘッドレス）                | 0.1.0-beta.26 |
 | スタイル       | Panda CSS（`@pandacss/vite`）                        | 2.7.0         |
 
 なぜこの組み合わせにしたか、Solid 2 に対応しているかをどう確かめたかは [docs/01-stack-selection.md](docs/01-stack-selection.md) にある。ルーティングとデータ取得の分担は [docs/03-routing-and-data.md](docs/03-routing-and-data.md)。

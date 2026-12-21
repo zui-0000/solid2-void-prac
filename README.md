@@ -4,32 +4,23 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
 
 ## 構成
 
-| 役割           | 使うもの                                             | 版            |
-| -------------- | ---------------------------------------------------- | ------------- |
-| UI ランタイム  | Solid（`solid-js`・`@solidjs/web`）                  | 2.0.6         |
-| ツールチェーン | Vite+（`vp`）                                        | 1.11.1        |
-| BE の土台      | Void（Cloudflare Workers に 1 つの Worker で載せる） | 1.18.1        |
-| API            | oRPC（契約から作る）と valibot                       | 1.17.4・1.6.0 |
-| ルーティング   | `@solidjs/router`                                    | 2.0.1         |
-| サーバーの状態 | TanStack Query（`@tanstack/solid-query`）            | 6.0.0-rc.6    |
-| 部品の振る舞い | UI SDK（`@ui-sdk/solid`、ヘッドレス）                | 0.1.0-beta.26 |
-| スタイル       | Panda CSS（`@pandacss/vite`）                        | 2.7.0         |
+| 役割           | 使うもの                                             |
+| -------------- | ---------------------------------------------------- |
+| UI ランタイム  | Solid（`solid-js`・`@solidjs/web`）                  |
+| ツールチェーン | Vite+（`vp`）                                        |
+| BE の土台      | Void（Cloudflare Workers に 1 つの Worker で載せる） |
+| API            | oRPC（契約から作る）と valibot                       |
+| ルーティング   | `@solidjs/router`                                    |
+| サーバーの状態 | TanStack Query（`@tanstack/solid-query`）            |
+| 部品の振る舞い | UI SDK（`@ui-sdk/solid`、ヘッドレス）                |
+| スタイル       | Panda CSS（`@pandacss/vite`）                        |
 
 なぜこの組み合わせにしたか、Solid 2 に対応しているかをどう確かめたかは [docs/01-stack-selection.md](docs/01-stack-selection.md) にある。ルーティングとデータ取得の分担は [docs/03-routing-and-data.md](docs/03-routing-and-data.md)。
 
 ```text
-apps/web                FE（Solid の SPA。Void は使わない）
-└── src
-    ├── router.ts       ルートの定義（@solidjs/router）
-    ├── api             oRPC のクライアントと TanStack Query の QueryClient
-    ├── components/ui   UI SDK の部品に Panda の recipe を当てたもの
-    └── components/pages  ページ（社員検索・社員の詳細・404）
-apps/server             BE（Void の Worker）。apps/web のビルドの出力も一緒に配る
-└── src
-    ├── middleware      /rpc を oRPC に渡す
-    ├── rpc             手続きの実装
-    └── data            固定の社員データ
-packages/contract       FE と BE の間の API の契約
+apps/web            FE（Solid の SPA。Void は使わない）
+apps/server         BE（Void の Worker）。apps/web のビルドの出力も一緒に配る
+packages/contract   FE と BE の間の API の契約
 ```
 
 FE と BE を別のアプリに分けた理由と、import のエイリアス（`~/`・`#/`）の決まりは [docs/04-project-layout.md](docs/04-project-layout.md)。

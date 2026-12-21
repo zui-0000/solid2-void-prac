@@ -1,6 +1,6 @@
 import * as v from "valibot";
 
-import { DepartmentIdSchema } from "#/contexts/department/model/Department.ts";
+import { DepartmentIdSchema } from "#/contexts/department/model/Department";
 
 import { UserStatusSchema } from "./model/User";
 

@@ -1,4 +1,4 @@
-import "#/client/styles/index.css";
+import "~/styles/index.css";
 import { render } from "@solidjs/web";
 
 import { App } from "./App";

@@ -1,6 +1,6 @@
-import { departments } from "#/server/data/departments.ts";
-import { users } from "#/server/data/users.ts";
-import { searchUsers } from "#/server/rpc/utils/searchUsers.ts";
+import { departments } from "#/data/departments";
+import { users } from "#/data/users";
+import { searchUsers } from "#/rpc/utils/searchUsers";
 
 import { os } from "./os";
 

@@ -1,0 +1,5 @@
+# Void と Cloudflare のローカルの状態・生成物（node_modules・dist・.env はルートの .gitignore で除外）
+.void
+.wrangler
+.cloudflare
+.void-wrangler.jsonc

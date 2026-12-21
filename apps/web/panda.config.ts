@@ -1,16 +1,16 @@
 import { defineConfig } from "@pandacss/dev";
 
-import { colors } from "./src/client/styles/tokens/colors";
-import { radii } from "./src/client/styles/tokens/radii";
-import { shadows } from "./src/client/styles/tokens/shadows";
-import { sizes } from "./src/client/styles/tokens/sizes";
+import { colors } from "./src/styles/tokens/colors";
+import { radii } from "./src/styles/tokens/radii";
+import { shadows } from "./src/styles/tokens/shadows";
+import { sizes } from "./src/styles/tokens/sizes";
 
 export default defineConfig({
   // preset-base は css() などのユーティリティと条件、preset-panda は既定のトークン（パレット・余白・角丸など）。外すと何も効かなくなる
   presets: ["@pandacss/preset-base", "@pandacss/preset-panda"],
   // リセット CSS を @layer reset に出す
   preflight: true,
-  include: ["./src/client/**/*.{ts,tsx}"],
+  include: ["./src/**/*.{ts,tsx}"],
   exclude: [],
   // jsxFramework は付けない。Panda が作る JSX 部品（styled-system/jsx）は Solid 1 の solid-js/web を前提にしていて、
   // Solid 2（@solidjs/web）とは合わない。スタイルは css()・cva()・sva() で書く

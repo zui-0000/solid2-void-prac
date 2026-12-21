@@ -31,19 +31,20 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: ["packages/contract/src/**", "apps/web/src/**"],
+        files: ["packages/contract/src/**", "apps/*/src/**"],
         rules: {
           // export * でまとめ直すと、1 つ読むだけで全部を読み込み、開発サーバーも遅くなる
           "oxc/no-barrel-file": ["error", { threshold: 0 }],
           "no-restricted-imports": [
             "error",
             {
-              // 2 つ以上上のフォルダへの相対パスは、#/（各パッケージの package.json の imports）から書く
+              // 2 つ以上上のフォルダへの相対パスは、src からのエイリアスで書く。
+              // apps/web は ~/（tsconfig の paths）、apps/server と packages/contract は #/（package.json の imports）
               patterns: [
                 {
                   group: ["../../*", "../../**"],
                   message:
-                    "2 つ以上上のフォルダへの相対パスは使わず、#/ から拡張子まで書いてください（例: #/client/api/orpc.ts）",
+                    "2 つ以上上のフォルダへの相対パスは使わず、apps/web では ~/、apps/server と packages/contract では #/ から書いてください（例: ~/api/orpc、#/rpc/router）",
                 },
               ],
             },

@@ -2,16 +2,16 @@ import { useLocation, useSearchParams } from "@solidjs/router";
 import { keepPreviousData, useQuery } from "@tanstack/solid-query";
 import { createMemo, createSignal, Errored, For, onSettled, Show } from "solid-js";
 
-import { orpc } from "#/client/api/orpc.ts";
-import { departmentListOptions } from "#/client/api/queries.ts";
-import { Button } from "#/client/components/ui/Button/index.tsx";
-import { Combobox } from "#/client/components/ui/Combobox/index.tsx";
-import { StatusBadge } from "#/client/components/ui/StatusBadge/index.tsx";
-import { TextField } from "#/client/components/ui/TextField/index.tsx";
-import { paths } from "#/client/router.ts";
-import { errorMessage } from "#/client/utils/errorMessage.ts";
-import { isUserStatus, statusOptions } from "#/client/utils/userStatus.ts";
 import { css } from "#styled-system/css";
+import { orpc } from "~/api/orpc";
+import { departmentListOptions } from "~/api/queries";
+import { Button } from "~/components/ui/Button";
+import { Combobox } from "~/components/ui/Combobox";
+import { StatusBadge } from "~/components/ui/StatusBadge";
+import { TextField } from "~/components/ui/TextField";
+import { paths } from "~/router";
+import { errorMessage } from "~/utils/errorMessage";
+import { isUserStatus, statusOptions } from "~/utils/userStatus";
 
 import { toSearchUsersInput, USER_SEARCH_PAGE_SIZE } from "./searchParams";
 

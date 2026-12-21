@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp run web#dev",
-    "build": "vp run web#build",
-    "preview": "vp run web#preview",
-    "deploy": "vp run web#deploy",
+    "dev": "vp run --filter web --filter server --parallel dev",
+    "build": "vp run server#build",
+    "preview": "vp run server#preview",
+    "deploy": "vp run server#deploy",
     "typecheck": "vp run -r typecheck",
     "prepare": "vp config"
   },

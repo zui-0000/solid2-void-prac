@@ -1,7 +1,7 @@
 import { oc } from "@orpc/contract";
 import * as v from "valibot";
 
-import { HttpMethod } from "#/shared/constants/HttpMethod.ts";
+import { HttpMethod } from "#/shared/constants/HttpMethod";
 
 import { DepartmentSchema } from "./model/Department";
 

@@ -1,22 +1,20 @@
 {
-  // .void/tsconfig.json は void prepare が生成する（Void の型を読み込む）。
-  // paths は書かない。書くと extends 先の Void の paths が丸ごと上書きされて消える。src のエイリアスは package.json の imports（#/）
-  "extends": "./.void/tsconfig.json",
   "compilerOptions": {
     "target": "es2023",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "moduleDetection": "force",
-    "types": ["void/env", "vite/client"],
+    "types": ["vite/client"],
     // Solid は JSX を自分のコンパイラで DOM の操作に書き換えるので、TypeScript には変換させない。
     // Solid 2 では JSX の型は描画先のパッケージ（@solidjs/web）が持つ
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
     "strict": true,
     "noEmit": true,
-    // #/ の import は拡張子まで書く。imports の置き換え先に、TypeScript は .ts を補わない
-    "allowImportingTsExtensions": true,
+    // src を ~/ から読む。Vite も resolve.tsconfigPaths でこれを読む。
+    // package.json の imports（#/）と違い、拡張子と /index を補ってくれる
+    "paths": { "~/*": ["./src/*"] },
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "noUnusedLocals": true,
@@ -24,5 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "vite.config.ts", "void.config.ts", "panda.config.ts"]
+  "include": ["src", "vite.config.ts", "panda.config.ts"]
 }

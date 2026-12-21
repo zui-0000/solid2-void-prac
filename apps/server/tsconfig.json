@@ -1,0 +1,22 @@
+{
+  // .void/tsconfig.json は void prepare が生成する（Void の型を読み込む）。
+  // paths は書かない。書くと extends 先の Void の paths が丸ごと上書きされて消える。src のエイリアスは package.json の imports（#/）
+  "extends": "./.void/tsconfig.json",
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "types": ["void/env"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src", "vite.config.ts", "void.config.ts"]
+}

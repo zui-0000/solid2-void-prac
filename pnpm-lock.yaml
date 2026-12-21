@@ -110,6 +110,31 @@ importers:
         specifier: 'catalog:'
         version: 1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1)
 
+  apps/server:
+    dependencies:
+      '@orpc/server':
+        specifier: 'catalog:'
+        version: 1.17.3(ws@8.23.2)
+      '@solid2-void/contract':
+        specifier: workspace:*
+        version: link:../../packages/contract
+    devDependencies:
+      tsrs:
+        specifier: 'catalog:'
+        version: 7.1.0-rc.1
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1)'
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1)
+      void:
+        specifier: 'catalog:'
+        version: 1.16.0(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1))(arktype@3.0.9)(kysely@0.29.9)(valibot@1.6.0(typescript@7.0.2))(vitest@5.1.2)(workerd@1.20261208.1)(zod@4.6.7)
+
   apps/web:
     dependencies:
       '@orpc/client':
@@ -118,9 +143,6 @@ importers:
       '@orpc/contract':
         specifier: 'catalog:'
         version: 1.17.3
-      '@orpc/server':
-        specifier: 'catalog:'
-        version: 1.17.3(ws@8.23.2)
       '@orpc/tanstack-query':
         specifier: 'catalog:'
         version: 1.17.3(@orpc/client@1.17.3)(@tanstack/query-core@5.107.1)
@@ -176,9 +198,6 @@ importers:
       vite-plus:
         specifier: 'catalog:'
         version: 1.10.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1)
-      void:
-        specifier: 'catalog:'
-        version: 1.16.0(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1))(arktype@3.0.9)(kysely@0.29.9)(solid-js@2.0.5)(valibot@1.6.0(typescript@7.0.2))(vitest@5.1.2)(workerd@1.20261208.1)(zod@4.6.7)
 
   packages/contract:
     dependencies:
@@ -4994,7 +5013,7 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  better-auth@1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261214.1)(better-sqlite3@13.2.0)(kysely@0.29.9)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1)(solid-js@2.0.5)(vitest@5.1.2):
+  better-auth@1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261214.1)(better-sqlite3@13.2.0)(kysely@0.29.9)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1)(vitest@5.1.2):
     dependencies:
       '@better-auth/core': 1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5)
       '@better-auth/drizzle-adapter': 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261214.1)(better-sqlite3@13.2.0)(kysely@0.29.9)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))
@@ -5018,7 +5037,6 @@ snapshots:
       drizzle-orm: 0.45.4(@cloudflare/workers-types@5.20261214.1)(better-sqlite3@13.2.0)(kysely@0.29.9)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1)
       mysql2: 3.27.0(@types/node@26.6.12)
       pg: 8.23.1
-      solid-js: 2.0.5
       vitest: 5.1.2(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -5923,7 +5941,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  void@1.16.0(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1))(arktype@3.0.9)(kysely@0.29.9)(solid-js@2.0.5)(valibot@1.6.0(typescript@7.0.2))(vitest@5.1.2)(workerd@1.20261208.1)(zod@4.6.7):
+  void@1.16.0(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.0.2)(yaml@2.9.1))(arktype@3.0.9)(kysely@0.29.9)(valibot@1.6.0(typescript@7.0.2))(vitest@5.1.2)(workerd@1.20261208.1)(zod@4.6.7):
     dependencies:
       '@cloudflare/build-output-utils': 1.0.2
       '@cloudflare/config': 1.1.1
@@ -5940,7 +5958,7 @@ snapshots:
       '@void/edge': 1.16.0
       '@void/isr': 1.16.0
       '@void/platform': 1.16.0
-      better-auth: 1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261214.1)(better-sqlite3@13.2.0)(kysely@0.29.9)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1)(solid-js@2.0.5)(vitest@5.1.2)
+      better-auth: 1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261214.1)(better-sqlite3@13.2.0)(kysely@0.29.9)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1)(vitest@5.1.2)
       better-sqlite3: 13.2.0
       blake3-jit: 1.1.1
       cf: 1.1.0(@types/node@26.6.12)

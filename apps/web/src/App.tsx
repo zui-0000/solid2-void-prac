@@ -1,10 +1,10 @@
 import { QueryClientProvider } from "@tanstack/solid-query";
 import { Errored, Loading } from "solid-js";
 
-import { queryClient } from "#/client/api/queryClient.ts";
-import { Router } from "#/client/router.ts";
-import { errorMessage } from "#/client/utils/errorMessage.ts";
 import { css } from "#styled-system/css";
+import { queryClient } from "~/api/queryClient";
+import { Router } from "~/router";
+import { errorMessage } from "~/utils/errorMessage";
 
 const fallbackClass = css({ p: "10", textAlign: "center", color: "fg.subtle" });
 

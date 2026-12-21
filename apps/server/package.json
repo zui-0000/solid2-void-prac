@@ -1,0 +1,25 @@
+{
+  "name": "server",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*.ts"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "preview": "vp preview",
+    "deploy": "void deploy",
+    "postinstall": "void prepare"
+  },
+  "dependencies": {
+    "@orpc/server": "catalog:",
+    "@solid2-void/contract": "workspace:*"
+  },
+  "devDependencies": {
+    "tsrs": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "void": "catalog:"
+  }
+}

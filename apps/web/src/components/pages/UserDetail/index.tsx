@@ -4,14 +4,14 @@ import { useQuery } from "@tanstack/solid-query";
 import { Errored, Show } from "solid-js";
 import * as v from "valibot";
 
-import { orpc } from "#/client/api/orpc.ts";
-import { Button } from "#/client/components/ui/Button/index.tsx";
-import { buttonRecipe } from "#/client/components/ui/Button/recipe.ts";
-import { StatusBadge } from "#/client/components/ui/StatusBadge/index.tsx";
-import { paths } from "#/client/router.ts";
-import { errorMessage } from "#/client/utils/errorMessage.ts";
-import { formatDate } from "#/client/utils/formatDate.ts";
 import { css } from "#styled-system/css";
+import { orpc } from "~/api/orpc";
+import { Button } from "~/components/ui/Button";
+import { buttonRecipe } from "~/components/ui/Button/recipe";
+import { StatusBadge } from "~/components/ui/StatusBadge";
+import { paths } from "~/router";
+import { errorMessage } from "~/utils/errorMessage";
+import { formatDate } from "~/utils/formatDate";
 
 // 一覧のリンクが履歴の state に入れる、一覧の検索条件（?keyword=... の部分）。
 // state は誰でも書けるので、クエリ文字列の形のものだけを受け取る

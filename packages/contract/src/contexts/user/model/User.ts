@@ -1,6 +1,6 @@
 import * as v from "valibot";
 
-import { DepartmentSchema } from "#/contexts/department/model/Department.ts";
+import { DepartmentSchema } from "#/contexts/department/model/Department";
 
 export const UserIdSchema = v.pipe(v.string(), v.minLength(1));
 export type UserId = v.InferOutput<typeof UserIdSchema>;

@@ -57,10 +57,10 @@ TS/npm でたとえると、`panda.config.ts` が設計図で、`styled-system/`
 
 ### 2 段に分ける
 
-| 段                      | どこにあるか                             | 例                                   | 部品から使うか |
-| ----------------------- | ---------------------------------------- | ------------------------------------ | -------------- |
-| core tokens（生の値）   | `@pandacss/preset-panda`                 | `gray.900`・`blue.600`・`md`・`lg`   | **使わない**   |
-| semantic tokens（役割） | `apps/web/src/client/styles/tokens/*.ts` | `fg`・`accent`・`control`・`popover` | 使う           |
+| 段                      | どこにあるか                      | 例                                   | 部品から使うか |
+| ----------------------- | --------------------------------- | ------------------------------------ | -------------- |
+| core tokens（生の値）   | `@pandacss/preset-panda`          | `gray.900`・`blue.600`・`md`・`lg`   | **使わない**   |
+| semantic tokens（役割） | `apps/web/src/styles/tokens/*.ts` | `fg`・`accent`・`control`・`popover` | 使う           |
 
 部品は**役割の名前だけ**を使う。パレットを差し替えたり、ダークモードを足したりするときに、`styles/tokens/` だけを変えれば済むようにするため。
 
@@ -131,4 +131,4 @@ css({ display: "flex" });          // ✅ トークンのない属性は対象�
 
 strictTokens が見るのは「トークンかどうか」だけなので、**core tokens（`gray.900` など）を部品に書いても通る**。役割の名前だけを使う、という決まりは今のところ人が守る。
 
-機械で止めたくなったら、`src/client` の中で `styles/tokens/` の外に `"gray.900"` のようなパレットの名前を書いていないかを調べる検査（lint のタスク）を足す。
+機械で止めたくなったら、`apps/web/src` の中で `styles/tokens/` の外に `"gray.900"` のようなパレットの名前を書いていないかを調べる検査（lint のタスク）を足す。

@@ -2,23 +2,23 @@ import { createRouter, defineRoute, intentPreload } from "@solidjs/router";
 import { lazy } from "solid-js";
 import * as v from "valibot";
 
-import { orpc } from "#/client/api/orpc.ts";
-import { departmentListOptions } from "#/client/api/queries.ts";
-import { queryClient } from "#/client/api/queryClient.ts";
+import { orpc } from "~/api/orpc";
+import { departmentListOptions } from "~/api/queries";
+import { queryClient } from "~/api/queryClient";
 import {
   toSearchUsersInput,
   userSearchParamsSchema,
-} from "#/client/components/pages/UserSearch/searchParams.ts";
+} from "~/components/pages/UserSearch/searchParams";
 
 // ページは lazy で読む。ページが paths を import するので、静的に import すると循環する。
 // リンクの先読み（preloadLinks）で、クリックより前にページのコードも読み込まれる
-const UserSearchPage = lazy(() => import("#/client/components/pages/UserSearch/index.tsx"), {
+const UserSearchPage = lazy(() => import("~/components/pages/UserSearch"), {
   export: "UserSearchPage",
 });
-const UserDetailPage = lazy(() => import("#/client/components/pages/UserDetail/index.tsx"), {
+const UserDetailPage = lazy(() => import("~/components/pages/UserDetail"), {
   export: "UserDetailPage",
 });
-const NotFoundPage = lazy(() => import("#/client/components/pages/NotFound/index.tsx"), {
+const NotFoundPage = lazy(() => import("~/components/pages/NotFound"), {
   export: "NotFoundPage",
 });
 

@@ -3,19 +3,15 @@
   "private": true,
   "type": "module",
   "imports": {
-    "#/*": "./src/*",
     "#styled-system/*": "./styled-system/*/index.js"
   },
   "scripts": {
     "dev": "vp dev",
-    "preview": "vp preview",
-    "deploy": "void deploy",
-    "postinstall": "void prepare && panda codegen --silent"
+    "postinstall": "panda codegen --silent"
   },
   "dependencies": {
     "@orpc/client": "catalog:",
     "@orpc/contract": "catalog:",
-    "@orpc/server": "catalog:",
     "@orpc/tanstack-query": "catalog:",
     "@solid2-void/contract": "workspace:*",
     "@solidjs/router": "catalog:",
@@ -35,7 +31,6 @@
     "tsrs": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "void": "catalog:"
+    "vite-plus": "catalog:"
   }
 }

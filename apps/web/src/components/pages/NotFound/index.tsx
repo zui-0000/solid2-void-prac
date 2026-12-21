@@ -1,6 +1,6 @@
-import { buttonRecipe } from "#/client/components/ui/Button/recipe.ts";
-import { paths } from "#/client/router.ts";
 import { css } from "#styled-system/css";
+import { buttonRecipe } from "~/components/ui/Button/recipe";
+import { paths } from "~/router";
 
 const styles = {
   page: css({

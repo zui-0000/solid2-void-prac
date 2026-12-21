@@ -53,12 +53,12 @@ TS/npm でたとえると、「Solid 2 対応」は **peerDependencies に `soli
 
 `@orpc/solid-query` の peer は `@tanstack/solid-query >=5.80.2`。npm の semver は範囲指定にプレリリース（`6.0.0-rc.6`）を含めないので、Solid 2 用の solid-query では peer を満たさない。
 
-フレームワークに依存しない `@orpc/tanstack-query` で `queryOptions` を作り、solid-query の `useQuery(() => ...)` に渡せば動く（`apps/web/src/client/api/orpc.ts`）。
+フレームワークに依存しない `@orpc/tanstack-query` で `queryOptions` を作り、solid-query の `useQuery(() => ...)` に渡せば動く（`apps/web/src/api/orpc.ts`）。
 
 ### Panda: JSX 部品は使わず、`importMap` で読む
 
 - `jsxFramework: "solid"` で作られる JSX 部品（`styled-system/jsx`）は Solid 1 の `solid-js/web` を前提にしている。Solid 2 では使わず、`css()`・`cva()`・`sva()` で書く
-- `styled-system/` は `apps/web` の直下にできる。`src` の外なので、`package.json` の `imports` に `#styled-system/*` を足し、Panda の `importMap` も同じ名前にした。tsconfig の `paths` を使わないのは、Void の tsconfig の `paths` を上書きしてしまうため
+- `styled-system/` は `apps/web` の直下にできる。`src` の外なので、`package.json` の `imports` に `#styled-system/*` を足し、Panda の `importMap` も同じ名前にした。Panda はこの名前で `css()` などの呼び出しを探すので、`src` の中を指す `~/`（tsconfig の `paths`）とは分けている（[04](04-project-layout.md)）
 
 ### UI SDK: `@ui-sdk/core` を事前バンドルから外す
 

@@ -54,7 +54,7 @@ router の `query()` がデータを持つ時間は、`node_modules/@solidjs/rou
 
 ## ルート
 
-`apps/web/src/client/router.ts` に 1 か所でまとめる。
+`apps/web/src/router.ts` に 1 か所でまとめる。
 
 | パス         | ページ       | preload で温めるもの                   |
 | ------------ | ------------ | -------------------------------------- |
@@ -119,15 +119,15 @@ TanStack Query は、失敗した取得を既定で 3 回リトライする。�
 
 ## Void で `/users/:id` を開けるようにする
 
-Void は、バックエンドのファイル（`src/server`）がないアプリだけを SPA と見なし、どのファイルにも当たらない URL に `index.html` を返す。このアプリはバックエンドがあるので、そのままでは `/users/usr-001` を直接開くと 404 になる。
+Void は、バックエンドのファイル（`apps/server/src/middleware` など）がないアプリだけを SPA と見なし、どのファイルにも当たらない URL に `index.html` を返す。このアプリはバックエンドがあるので、そのままでは `/users/usr-001` を直接開くと 404 になる。
 
-`void.config.ts` に `routing.notFound: "single-page-application"` を書いた。`/rpc` が返す 404（存在しない社員など）は、ステータスも本文もそのまま届く。
+`apps/server/void.config.ts` に `routing.notFound: "single-page-application"` を書いた。`/rpc` が返す 404（存在しない社員など）は、ステータスも本文もそのまま届く。
 
 > 気をつけること: 手元の `vp run preview` では、存在しない `/assets/*.js` にも `index.html` が 200 で返った。Void の docs では、Void のプラットフォームでは `/assets/` の下は 404 を返すとある。Cloudflare に直接デプロイしたときの挙動は、まだ確かめていない。古いタブが、デプロイで消えたチャンクを読みに行くと、JS の代わりに HTML が返る可能性がある。
 
 ## 開発中にハマったこと
 
-- **`index.html` のスクリプトを相対パスで書いていた**: `src="./src/client/main.tsx"` だと、`/users/usr-001` で開いたときに `/users/src/client/main.tsx` を読みに行き、開発サーバーでアプリが起動しない。本番ビルドでは Vite が絶対パスに書き換えるので、`preview` では起きない。`/src/client/main.tsx` に直した
+- **`index.html` のスクリプトを相対パスで書いていた**: `src="./src/main.tsx"` だと、`/users/usr-001` で開いたときに `/users/src/main.tsx` を読みに行き、開発サーバーでアプリが起動しない。本番ビルドでは Vite が絶対パスに書き換えるので、`preview` では起きない。`/src/main.tsx` のように `/` から書く
 - **`RUN_WITH_ANCESTOR_OWNER` の警告（開発中だけ）**: `useSearchParams` の値は、キーを初めて読んだときに、そのキーの memo を後から作る（router 2.0.1 の `dist/utils.js` の `createMemoObject`）。そのとき、呼んだ側より上の owner に memo を作るので、Solid 2 が警告する。困るのはサーバーで描いて hydration するときの ID のずれだけで、ブラウザでしか描かないこのアプリでは実害がない。router 側の実装から出ているので、こちらでは直していない
 - **`ABANDONED_FLIGHTS` の警告（開発中だけ）**: 「次へ」を続けて押すと出る。前の取得が終わる前に次の条件に変わり、前の結果が捨てられたという知らせ。ページ送りでは期待どおりの挙動
 

@@ -6,7 +6,7 @@ export default {
     "header-max-length": [0],
     "body-max-line-length": [0],
     "footer-max-line-length": [0],
-    // 「feat(client): UI を直す」のように、英大文字の略語で始まる説明を弾かないため
+    // 「feat(web): UI を直す」のように、英大文字の略語で始まる説明を弾かないため
     "subject-case": [0],
     "type-enum": [
       2,
@@ -17,7 +17,7 @@ export default {
     "scope-enum": [
       2,
       "always",
-      ["client", "server", "contract", "config", "github", "deps", "docs", "repo"],
+      ["web", "server", "contract", "config", "github", "deps", "docs", "repo"],
     ],
   },
 };

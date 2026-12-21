@@ -4,18 +4,15 @@ packages:
 
 # インストール時にスクリプトを実行してよいパッケージ
 # - workerd: ローカルで Worker を動かす Cloudflare のランタイム
-# - @parcel/watcher: Panda の CLI が使う。OS ごとのビルド済みバイナリを別パッケージで配り、
-#   スクリプトは npm_config_build_from_source=true のときだけソースからビルドするので、要らない
+# - @parcel/watcher: OS ごとのビルド済みバイナリを別パッケージで配るので、スクリプトは不要
 allowBuilds:
   "@parcel/watcher": false
   esbuild: true
-  sharp: true
   workerd: true
 
-# 依存の版は catalog で一元管理し、各 package.json には "catalog:" と書く。
-# vite・vite-plus・vitest は vp migrate が管理するので、手で変えない
+# 依存の版は catalog で一元管理し、各 package.json には "catalog:" と書く
 catalogMode: prefer
-# vp add で版を固定して書く（^ を付けない）。版が動くのを、上げたときだけにするため
+# vp add で版を固定して書く（^ を付けない）
 savePrefix: ""
 
 catalog:
@@ -36,15 +33,13 @@ catalog:
   # Solid 2 に対応した版は RC だけ（latest の 5.x は Solid 1 用）
   "@tanstack/solid-query": 6.0.0-rc.6
   "@types/node": 26.6.12
-  # beta。Solid 2 専用（Solid 1 は非対応）
   "@ui-sdk/core": 0.1.0-beta.26
   "@ui-sdk/solid": 0.1.0-beta.26
   solid-js: 2.0.6
-  # Vite+ が持つ tsrs と同じ版にそろえる（npm view vite-plus@<版> dependencies.tsrs）
+  # Vite+ が持つ tsrs と同じ版にそろえる（vp pm view vite-plus@<版> dependencies.tsrs）
   tsrs: 7.1.0-rc.5
   typescript: 7.1.2
   valibot: 1.6.0
-  # vite-plus-core の版のパッチは、中の Vite のパッチの 1000 倍に連番を足したもの
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
   void: 1.18.1
@@ -56,27 +51,21 @@ overrides:
   # @esbuild-kit は transform しか呼ばないので、版が飛んでも動く
   # TODO: void が drizzle-kit 1.0（@esbuild-kit を使わない）に上げたら外す
   "@esbuild-kit/core-utils>esbuild": 0.25.12
-  # void が使う better-auth は、Solid 向けのクライアント（better-auth/solid）のために solid-js ^1 を optional の peer に持つ。
-  # このリポジトリは better-auth の Solid クライアントを使わないので、Solid 2 との食い違いを許す。
-  # :peer は peer の範囲だけを置き換える（pnpm 12.17 から。以前の peerDependencyRules は pnpm 13 で読まれなくなる）
-  "better-auth>solid-js:peer": "2"
 
 # pnpm の版は Vite+ が devEngines.packageManager を見て決める。pnpm 自身には切り替えさせない
 pmOnFail: ignore
 
-# 1 つの版でワークスペース全体の範囲を満たせるなら、その版にまとめる
+# 同じパッケージが複数の版で入るのを防ぐ
 autoDedupe: true
 
-# サプライチェーン攻撃への備え。公開から 1 日たっていない版は入れない
+# サプライチェーン攻撃への備え。公開から 1 日たっていない版は入れない。
+# 止まっても minimumReleaseAgeExclude には足さず、1 日たった版を使う（vp migrate が足すことがあるので、そのときは消す）
 minimumReleaseAge: 1440
-# vp migrate は minimumReleaseAgeExclude に vite-plus・tsrs・oxlint・vitest などを足すが、消して 1 日待つ。
-# Vite+ が出たばかりの版を固定しても入れられるようにするためのもので、Vite+ を急いで上げる必要はない
 
 # 以前の版より公開の証明（provenance など）が弱い版は入れない
 trustPolicy: no-downgrade
-# 例外が要るときは trustPolicyExclude に版まで書き、上げるたびに確かめ直す（tsrs 7.1.0-rc.5 からは例外なしで入る）
 
-# 依存が配るエージェント向けのスキルは入れない
+# 依存が配るエージェント向けのスキル（.claude/skills/ にリンクされる）は入れない
 permissions:
   "@pandacss/dev":
     skills: false

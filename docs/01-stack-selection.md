@@ -72,7 +72,7 @@ solid-query v6 の `data` は Solid 2 の非同期の値で、届く前に読む
 
 ### Void の依存: better-auth の peer
 
-Void が使う better-auth は、Solid 向けのクライアントのために `solid-js ^1` を optional の peer に持つ。このリポジトリは使わないので、`pnpm-workspace.yaml` の `peerDependencyRules` で Solid 2 との食い違いを許した。
+Void が使う better-auth は、Solid 向けのクライアントのために `solid-js ^1` を optional の peer に持つ。Void と Solid 2 を同じ `apps/web` に入れていたときは、この peer が食い違うので `pnpm-workspace.yaml` で許していた。FE と BE を分けてからは（[04](04-project-layout.md)）、Void を入れる `apps/server` に Solid がなく、食い違わないので、設定は消した。
 
 ## 確かめたこと
 

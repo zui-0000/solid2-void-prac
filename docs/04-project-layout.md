@@ -65,14 +65,16 @@ inference: { build: "vp run build" },
 
 Worker の名前は `cloudflare.name` で `solid2-void-prac` にした。書かないと package.json の `name`（`server`）になり、アカウントの中で何の Worker か分からない。
 
-### 開発: web の Vite が `/rpc` を server に中継する
+### 開発: 2 つの開発サーバーを立てる
 
 `vp run dev`（ルート）は `vp run --filter web --filter server --parallel dev` で、2 つの開発サーバーを同時に立てる。
 
-| 開発サーバー  | ポート | 役割                                                      |
-| ------------- | ------ | --------------------------------------------------------- |
-| `apps/web`    | 5173   | 画面。ブラウザで開くのはこちら。`/rpc` を 8787 に中継する |
-| `apps/server` | 8787   | Void（Worker）。`/rpc` を受ける                           |
+| 開発サーバー  | ポート | 役割                                                                  |
+| ------------- | ------ | --------------------------------------------------------------------- |
+| `apps/web`    | 5173   | 画面。ブラウザで開くのはこちら。画面の `/rpc` はモック（MSW）が受ける |
+| `apps/server` | 8787   | Void（Worker）。`/rpc` を受ける                                       |
+
+画面がモックと話す理由は `docs/05-mock-server.md`。MSW を通らない `/rpc`（curl など）は、web の Vite が 8787 に中継する。
 
 ブラウザからは 5173 しか見えないので、本番と同じく同じオリジンで、CORS は要らない。server は `strictPort: true` にした。8787 が埋まっていると別のポートに逃げ、中継先とずれて `/rpc` が届かなくなるので、起動の時点で止める。
 
@@ -137,7 +139,7 @@ webpack の時代の Sass には `@import "~bootstrap"` のように `~` を nod
 
 - `vp check`・`vp run typecheck`・`vp run build` が通る
 - `apps/web/dist` を消してから `apps/server` で `vp run build`（`void deploy` が走らせるのと同じコマンド）を実行すると、web → server の順にビルドされ、画面のファイルが `apps/server/dist/client` に入る
-- ヘッドレスの Chrome で、`vp run preview`（ビルドしたもの）と `vp run dev`（2 つの開発サーバー）の両方を操作した。一覧・キーワードの絞り込みと URL・詳細ページ・一覧に戻る・`/users/usr-001` の直接表示・いない社員・404 ページが動く
+- ヘッドレスの Chrome で、`vp run preview`（ビルドしたもの）と `vp run dev`（2 つの開発サーバー。モックを入れる前）の両方を操作した。一覧・キーワードの絞り込みと URL・詳細ページ・一覧に戻る・`/users/usr-001` の直接表示・いない社員・404 ページが動く
 
 ## まだ確かめていないこと
 

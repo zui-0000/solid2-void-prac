@@ -12,14 +12,15 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
 
 どれもリポジトリのルートで実行する。
 
-| コマンド           | すること                                   |
-| ------------------ | ------------------------------------------ |
-| `vp install`       | 依存を入れる                               |
-| `vp run dev`       | 開発サーバー（web と server を同時に起動） |
-| `vp check`         | フォーマット・lint・型チェック             |
-| `vp run typecheck` | 各パッケージの型チェック                   |
-| `vp run build`     | web → server の順にビルドする              |
-| `vp run deploy`    | Cloudflare にデプロイする（`void deploy`） |
+| コマンド           | すること                                              |
+| ------------------ | ----------------------------------------------------- |
+| `vp install`       | 依存を入れる                                          |
+| `vp run dev`       | 開発サーバー（画面はローカル Mock Server と疎通する） |
+| `vp check`         | フォーマット・lint・型チェック                        |
+| `vp run typecheck` | 各パッケージの型チェック                              |
+| `vp run build`     | web → server の順にビルドする                         |
+| `vp run preview`   | ビルドしたものを、本物の BE と一緒に確かめる          |
+| `vp run deploy`    | Cloudflare にデプロイする（`void deploy`）            |
 
 ## 構成と import
 
@@ -28,7 +29,15 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
   - `apps/server` と `packages/contract`: `#/`（package.json の `imports`。例: `#/rpc/router`）
 - `@` で始まるのは npm のパッケージ（`@solid2-void/contract` など）だけにする
 - `apps/web` に Void を入れない。Void の設定・型・ローカルの状態は `apps/server` に閉じる
-- 開発中、`apps/web`（5173）は `/rpc` を `apps/server`（8787）に中継する。ポートを変えるときは両方の `vite.config.ts` を直す
+- 開発サーバーは `apps/web` が 5173、`apps/server` が 8787。ポートを変えるときは両方の `vite.config.ts` を直す
+
+## ローカル Mock Server
+
+使い方は `apps/web/src/mocks/README.md`、理由は `docs/05-mock-server.md`。
+
+- 開発サーバーの画面は、いつもモックと話す。本物の BE は `vp run build` してから `vp run preview` で確かめる
+- API を足したら、`apps/web/src/mocks/api/` に正常系の `handler.ts` を足す。見たい状態は `scenarios.ts` に書き、`api/scenarios.ts` に集める
+- `src/mocks` の外から、モック・`msw`・`@orpc/server` を読まない（lint で止まる）
 
 ## Solid 2 で気をつけること
 

@@ -23,11 +23,13 @@
     "valibot": "catalog:"
   },
   "devDependencies": {
+    "@orpc/server": "catalog:",
     "@pandacss/dev": "catalog:",
     "@pandacss/preset-base": "catalog:",
     "@pandacss/preset-panda": "catalog:",
     "@pandacss/vite": "catalog:",
     "@solidjs/vite-plugin": "catalog:",
+    "msw": "catalog:",
     "tsrs": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

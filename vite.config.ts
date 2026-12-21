@@ -1,5 +1,13 @@
 import { defineConfig } from "vite-plus";
 
+// 2 つ以上上のフォルダへの相対パスは、src からのエイリアスで書く。
+// apps/web は ~/（tsconfig の paths）、apps/server と packages/contract は #/（package.json の imports）
+const noDeepRelativeImport = {
+  group: ["../../*", "../../**"],
+  message:
+    "2 つ以上上のフォルダへの相対パスは使わず、apps/web では ~/、apps/server と packages/contract では #/ から書いてください（例: ~/api/orpc、#/rpc/router）",
+};
+
 // *******************************************************************************************
 // ワークスペース全体の lint・整形・コミット時の検査設定（アプリのビルド設定は apps/web/vite.config.ts）
 // *******************************************************************************************
@@ -35,16 +43,31 @@ export default defineConfig({
         rules: {
           // export * でまとめ直すと、1 つ読むだけで全部を読み込み、開発サーバーも遅くなる
           "oxc/no-barrel-file": ["error", { threshold: 0 }],
+          "no-restricted-imports": ["error", { patterns: [noDeepRelativeImport] }],
+        },
+      },
+      {
+        // モックと BE のライブラリを本番の画面に入れない。モックを読んでよいのは main.tsx だけ（開発のときの動的 import）
+        files: ["apps/web/src/**"],
+        excludeFiles: ["apps/web/src/mocks/**", "apps/web/src/main.tsx"],
+        rules: {
           "no-restricted-imports": [
             "error",
             {
-              // 2 つ以上上のフォルダへの相対パスは、src からのエイリアスで書く。
-              // apps/web は ~/（tsconfig の paths）、apps/server と packages/contract は #/（package.json の imports）
               patterns: [
+                noDeepRelativeImport,
                 {
-                  group: ["../../*", "../../**"],
+                  group: [
+                    "~/mocks/**",
+                    "./mocks/**",
+                    "../mocks/**",
+                    "msw",
+                    "msw/**",
+                    "@orpc/server",
+                    "@orpc/server/**",
+                  ],
                   message:
-                    "2 つ以上上のフォルダへの相対パスは使わず、apps/web では ~/、apps/server と packages/contract では #/ から書いてください（例: ~/api/orpc、#/rpc/router）",
+                    "モック（src/mocks）と、モックだけで使うライブラリ（msw・@orpc/server）は、src/mocks の外から読まないでください",
                 },
               ],
             },

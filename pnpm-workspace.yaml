@@ -35,6 +35,7 @@ catalog:
   "@types/node": 26.6.12
   "@ui-sdk/core": 0.1.0-beta.26
   "@ui-sdk/solid": 0.1.0-beta.26
+  msw: 3.0.12
   solid-js: 2.0.6
   # Vite+ が持つ tsrs と同じ版にそろえる（vp pm view vite-plus@<版> dependencies.tsrs）
   tsrs: 7.1.0-rc.5
@@ -51,6 +52,9 @@ overrides:
   # @esbuild-kit は transform しか呼ばないので、版が飛んでも動く
   # TODO: void が drizzle-kit 1.0（@esbuild-kit を使わない）に上げたら外す
   "@esbuild-kit/core-utils>esbuild": 0.25.12
+  # void が使う @cloudflare/workers-auth は、テスト用の道具（test-helpers）だけのために msw 2.14.6 を
+  # optional の peer に持つ。void は test-helpers を使わないので、apps/web の msw 3 との食い違いを許す
+  "@cloudflare/workers-auth>msw:peer": "3"
 
 # pnpm の版は Vite+ が devEngines.packageManager を見て決める。pnpm 自身には切り替えさせない
 pmOnFail: ignore

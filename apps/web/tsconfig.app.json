@@ -5,7 +5,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "moduleDetection": "force",
-    "types": ["vite/client"],
+    "types": ["vite/client", "msw/vite/client"],
     // Solid は JSX を自分のコンパイラで DOM の操作に書き換えるので、TypeScript には変換させない。
     // Solid 2 では JSX の型は描画先のパッケージ（@solidjs/web）が持つ
     "jsx": "preserve",

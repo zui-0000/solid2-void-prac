@@ -15,15 +15,11 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
 | 部品の振る舞い | UI SDK（`@ui-sdk/solid`、ヘッドレス）                |
 | スタイル       | Panda CSS（`@pandacss/vite`）                        |
 
-なぜこの組み合わせにしたか、Solid 2 に対応しているかをどう確かめたかは [docs/01-stack-selection.md](docs/01-stack-selection.md) にある。ルーティングとデータ取得の分担は [docs/03-routing-and-data.md](docs/03-routing-and-data.md)。
-
 ```text
 apps/web            FE（Solid の SPA。Void は使わない）
 apps/server         BE（Void の Worker）。apps/web のビルドの出力も一緒に配る
 packages/contract   FE と BE の間の API の契約
 ```
-
-FE と BE を別のアプリに分けた理由と、import のエイリアス（`~/`・`#/`）の決まりは [docs/04-project-layout.md](docs/04-project-layout.md)。
 
 ## セットアップ（初回のみ）
 

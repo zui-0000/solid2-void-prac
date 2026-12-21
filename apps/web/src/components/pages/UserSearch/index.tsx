@@ -39,6 +39,15 @@ const styles = {
     borderColor: "border.subtle",
     borderRadius: "card",
   }),
+  filterField: css({ display: "flex", flexDirection: "column", gap: "2" }),
+  filterError: css({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "2",
+    fontSize: "sm",
+    color: "fg.muted",
+  }),
   tableWrap: css({
     bg: "bg.surface",
     borderWidth: "1px",
@@ -131,8 +140,9 @@ export const UserSearchPage = () => {
   };
 
   const departmentsQuery = useQuery(() => departmentListOptions());
+  // 候補は欄を開くまで読まれず、失敗しても Errored に届かない。一覧は使えるので、isError を見て欄の下で知らせる
   const departmentOptions = createMemo(() =>
-    (departmentsQuery.data ?? []).map((department) => ({
+    (departmentsQuery.isError ? [] : (departmentsQuery.data ?? [])).map((department) => ({
       value: department.id,
       label: department.name,
     })),
@@ -166,14 +176,24 @@ export const UserSearchPage = () => {
           value={keyword()}
           onValueChange={handleKeywordChange}
         />
-        <Combobox
-          label="部署"
-          placeholder="すべての部署"
-          options={departmentOptions()}
-          value={departmentId()}
-          onValueChange={handleDepartmentChange}
-          emptyText="該当する部署がありません"
-        />
+        <div class={styles.filterField}>
+          <Combobox
+            label="部署"
+            placeholder="すべての部署"
+            options={departmentOptions()}
+            value={departmentId()}
+            onValueChange={handleDepartmentChange}
+            emptyText="該当する部署がありません"
+          />
+          <Show when={departmentsQuery.isError}>
+            <div class={styles.filterError} role="alert">
+              部署を読み込めませんでした
+              <Button variant="outline" size="sm" onClick={() => void departmentsQuery.refetch()}>
+                再読み込み
+              </Button>
+            </div>
+          </Show>
+        </div>
         <Combobox
           label="在籍"
           placeholder="すべて"

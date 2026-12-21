@@ -51,7 +51,7 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
 
 - ルートは `apps/web/src/router.ts` に 1 か所でまとめ、リンクはふつうの `<a href={paths.xxx(...)}>` で書く
 - データは TanStack Query で取る。ルートの `preload` で `queryClient.prefetchQuery()` し、ページの `useQuery` と同じ `queryOptions` を使ってキャッシュのキーをそろえる
-- 取得のエラーは `<Errored>` で受ける。Solid 2 版の solid-query は、失敗したクエリの `data` を読むとエラーを投げるので、`isError` で分けない
+- 取得のエラーは `<Errored>` で受ける。Solid 2 版の solid-query は、失敗したクエリの `data` を読むとエラーを投げるので、`isError` で分けない。例外は、部署の候補のように開くまで `data` を読まない部品。エラーが `<Errored>` に届かないので、`isError` を見て知らせる
 - ルートの `search` スキーマは、項目ごとに `v.fallback` で包む。1 つでもエラーが出ると、router はスキーマごと飛ばして生の文字列を渡す
 - UI SDK の部品に URL の値を渡すときは、`createSignal(() => URL の値)` の手元のシグナルを `value` にし、`onValueChange` で書き換えてから URL に書く
 

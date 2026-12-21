@@ -76,12 +76,27 @@ Worker の名前は `cloudflare.name` で `solid2-void-prac` にした。書か�
 
 ブラウザからは 5173 しか見えないので、本番と同じく同じオリジンで、CORS は要らない。server は `strictPort: true` にした。8787 が埋まっていると別のポートに逃げ、中継先とずれて `/rpc` が届かなくなるので、起動の時点で止める。
 
-### 分けて得たもの・払ったもの
+## 1 つにまとめた形との比較
 
-- 得たもの: FE と BE で依存と tsconfig が分かれた。FE の型には DOM、BE の型には Workers（`void/env`）だけが入る。FE から BE のコードへは、エイリアスでも依存でも届かない
-- 得たもの: `apps/web` に Void の生成物（`.void/`）と、それが持つ tsconfig の `paths` がなくなった。`~/` を tsconfig の `paths` で書けるのは、このおかげ（下の「エイリアス」）
-- 払ったもの: 開発サーバーが 2 つになる。ビルドも web と server の 2 回
-- 払ったもの: Void の SSR（`pages/`）を使いたくなったら、FE を Void の中に戻すことになる。今は SPA なので困らない
+ai-chat-prac は、1 つの Void アプリ（`apps/web`）の中を `src/client` と `src/server` に分けている。1 つの `vite.config.ts` に FE の plugin と `voidPlugin()` を並べるだけで、画面も BE も動く。
+
+|                               | 1 つにまとめる（ai-chat-prac）                             | 分ける（このリポジトリ）                                    |
+| ----------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------- |
+| `vite.config.ts`              | 1 つ。FE と BE の設定が同居する                            | 2 つ。それぞれ自分の分だけ                                  |
+| 開発サーバーとビルド          | 1 つずつ                                                   | 2 つずつ                                                    |
+| 2 つをつなぐ設定              | 要らない                                                   | `server.proxy`・`dependsOn`・`publicDir`・`inference.build` |
+| FE から BE を読ませない仕組み | dependency-cruiser のルール（`client-not-to-server` など） | パッケージが別なので、エイリアスでも依存でも届かない        |
+| テスト                        | `projects` で client（jsdom）と server（node）に分ける     | それぞれの `vite.config.ts` に書ける                        |
+| 型                            | 1 つの tsconfig に DOM と Workers（`void/env`）が両方入る  | FE は DOM、BE は Workers だけ                               |
+| tsconfig の `paths`           | Void の生成する `paths` を上書きするので使いにくい         | `apps/web` では自由に使える（下の「エイリアス」）           |
+| Void の SSR（`pages/`）       | そのまま足せる                                             | FE を Void の中に戻すことになる                             |
+
+まとめると「境界を守る設定」が、分けると「つなぐ設定」が要る。どちらかは必ず払う。
+
+- **まとめるのが向くとき**: 早く作りたい。Void の標準どおりに動かしたい（docs の例がそのまま使える）。SSR を使うかもしれない
+- **分けるのが向くとき**: FE と BE の担当が違う。`apps/` にアプリが増える。境界を、検査の道具を足さずに守りたい
+
+このリポジトリは今は SPA で、分けた形を試すのも目的なので、分けるほうにした。
 
 ## import のエイリアス
 

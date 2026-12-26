@@ -12,9 +12,12 @@
     "jsxImportSource": "@solidjs/web",
     "strict": true,
     "noEmit": true,
-    // src を ~/ から読む。Vite も resolve.tsconfigPaths でこれを読む。
+    // src は ~/、packages/ は @/ から読む。Vite も resolve.tsconfigPaths でこれを読む。
     // package.json の imports（#/）と違い、拡張子と /index を補ってくれる
-    "paths": { "~/*": ["./src/*"] },
+    "paths": {
+      "~/*": ["./src/*"],
+      "@/contract": ["../../packages/contract/src/index.ts"]
+    },
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "noUnusedLocals": true,

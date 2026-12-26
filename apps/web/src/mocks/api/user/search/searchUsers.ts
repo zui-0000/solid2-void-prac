@@ -1,4 +1,4 @@
-import type { User } from "@solid2-void/contract";
+import type { User } from "@/contract";
 
 type SearchCondition = {
   keyword: string;

@@ -25,9 +25,10 @@ Solid 2 を中心にした構成が実際に動くかを確かめる、検証用
 ## 構成と import
 
 - 2 つ以上上のフォルダへの相対パス（`../../`）は書かず、`src` からのエイリアスで書く。拡張子と `/index` は書かない
-  - `apps/web`: `~/`（tsconfig の `paths`。例: `~/components/ui/Button`）
-  - `apps/server` と `packages/contract`: `#/`（package.json の `imports`。例: `#/rpc/router`）
-- `@` で始まるのは npm のパッケージ（`@solid2-void/contract` など）だけにする
+  - `apps/*` の `src`: `~/`（tsconfig の `paths`。例: `~/components/ui/Button`・`~/rpc/router`）
+  - `packages/*` の中: `#/`（package.json の `imports`。例: `#/shared/constants/HttpMethod`）
+- `apps/*` から `packages/*` は `@/` で読む（例: `@/contract`）。パッケージを足したら、使う側の `package.json` の `dependencies` と tsconfig の `paths` の両方に書く
+- `apps/server` の tsconfig の `paths` には、`.void/tsconfig.json` の `paths` も写す（`extends` と混ざらず、上書きされるため）
 - `apps/web` に Void を入れない。Void の設定・型・ローカルの状態は `apps/server` に閉じる
 - 開発サーバーは `apps/web` が 5173、`apps/server` が 8787。ポートを変えるときは両方の `vite.config.ts` を直す
 

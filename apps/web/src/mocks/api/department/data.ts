@@ -1,4 +1,4 @@
-import type { Department } from "@solid2-void/contract";
+import type { Department } from "@/contract";
 
 // 部署の一覧と、社員の所属の両方で使う
 export const departments = [

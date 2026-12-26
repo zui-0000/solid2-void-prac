@@ -1,11 +1,17 @@
 import { defineConfig } from "vite-plus";
 
 // 2 つ以上上のフォルダへの相対パスは、src からのエイリアスで書く。
-// apps/web は ~/（tsconfig の paths）、apps/server と packages/contract は #/（package.json の imports）
+// apps は ~/（tsconfig の paths）、packages は #/（package.json の imports）
 const noDeepRelativeImport = {
   group: ["../../*", "../../**"],
   message:
-    "2 つ以上上のフォルダへの相対パスは使わず、apps/web では ~/、apps/server と packages/contract では #/ から書いてください（例: ~/api/orpc、#/rpc/router）",
+    "2 つ以上上のフォルダへの相対パスは使わず、apps では ~/、packages では #/ から書いてください（例: ~/api/orpc、#/shared/constants/HttpMethod）",
+};
+
+// packages/ は @/ から読む。package.json に依存として書いてある名前でも解決できてしまうので、書き方を 1 つにそろえる
+const noWorkspacePackageName = {
+  group: ["@solid2-void/*"],
+  message: "packages/ のパッケージは @/ から読んでください（例: @/contract）",
 };
 
 // *******************************************************************************************
@@ -43,7 +49,10 @@ export default defineConfig({
         rules: {
           // export * でまとめ直すと、1 つ読むだけで全部を読み込み、開発サーバーも遅くなる
           "oxc/no-barrel-file": ["error", { threshold: 0 }],
-          "no-restricted-imports": ["error", { patterns: [noDeepRelativeImport] }],
+          "no-restricted-imports": [
+            "error",
+            { patterns: [noDeepRelativeImport, noWorkspacePackageName] },
+          ],
         },
       },
       {
@@ -56,6 +65,7 @@ export default defineConfig({
             {
               patterns: [
                 noDeepRelativeImport,
+                noWorkspacePackageName,
                 {
                   group: [
                     "~/mocks/**",

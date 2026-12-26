@@ -20,7 +20,7 @@ export default defineConfig({
     msw(),
   ],
   resolve: {
-    // tsconfig.app.json の paths（~/*）を、実行時の解決にも使う。tsconfig は型を、こちらはビルドと開発サーバーを受け持つ
+    // tsconfig.app.json の paths（~/ と @/）を、実行時の解決にも使う。tsconfig は型を、こちらはビルドと開発サーバーを受け持つ
     tsconfigPaths: true,
   },
   server: {

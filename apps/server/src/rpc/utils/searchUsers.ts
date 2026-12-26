@@ -1,4 +1,4 @@
-import type { ContractInputs, ContractOutputs, User } from "@solid2-void/contract";
+import type { ContractInputs, ContractOutputs, User } from "@/contract";
 
 type SearchUsersInput = Required<ContractInputs["user"]["search"]>;
 

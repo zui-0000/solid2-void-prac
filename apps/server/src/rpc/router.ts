@@ -1,6 +1,6 @@
-import { departments } from "#/data/departments";
-import { users } from "#/data/users";
-import { searchUsers } from "#/rpc/utils/searchUsers";
+import { departments } from "~/data/departments";
+import { users } from "~/data/users";
+import { searchUsers } from "~/rpc/utils/searchUsers";
 
 import { os } from "./os";
 

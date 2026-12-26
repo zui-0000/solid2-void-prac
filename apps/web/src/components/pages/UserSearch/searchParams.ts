@@ -1,5 +1,6 @@
-import { type ContractInputs, UserStatusSchema } from "@solid2-void/contract";
 import * as v from "valibot";
+
+import { type ContractInputs, UserStatusSchema } from "@/contract";
 
 export const USER_SEARCH_PAGE_SIZE = 10;
 

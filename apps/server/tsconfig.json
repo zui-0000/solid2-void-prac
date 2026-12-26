@@ -1,6 +1,5 @@
 {
   // .void/tsconfig.json は void prepare が生成する（Void の型を読み込む）。
-  // paths は書かない。書くと extends 先の Void の paths が丸ごと上書きされて消える。src のエイリアスは package.json の imports（#/）
   "extends": "./.void/tsconfig.json",
   "compilerOptions": {
     "target": "es2023",
@@ -9,6 +8,14 @@
     "moduleResolution": "bundler",
     "moduleDetection": "force",
     "types": ["void/env"],
+    // Vite も resolve.tsconfigPaths でこれを読む。
+    // paths は extends 先と混ざらずに丸ごと上書きされるので、.void/tsconfig.json の paths もここに写す。
+    // Void の機能（DB・キュー・認証など）を足すと、あちらに @schema などが増えるので、その分も写す
+    "paths": {
+      "~/*": ["./src/*"],
+      "@/contract": ["../../packages/contract/src/index.ts"],
+      "void/routes": ["./.void/routes.d.ts"]
+    },
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,

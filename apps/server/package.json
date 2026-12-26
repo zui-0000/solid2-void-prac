@@ -2,9 +2,6 @@
   "name": "server",
   "private": true,
   "type": "module",
-  "imports": {
-    "#/*": "./src/*.ts"
-  },
   "scripts": {
     "dev": "vp dev",
     "preview": "vp preview",

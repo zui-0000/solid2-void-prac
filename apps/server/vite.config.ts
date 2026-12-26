@@ -21,6 +21,10 @@ export default defineConfig({
     },
   },
   plugins: [voidPlugin()],
+  resolve: {
+    // tsconfig.json の paths（~/ と @/）を、実行時の解決にも使う
+    tsconfigPaths: true,
+  },
   // apps/web のビルドの出力を、そのまま静的ファイルとして配る。Worker は 1 つ、画面と /rpc は同じオリジンになる
   publicDir: "../web/dist",
   server: {

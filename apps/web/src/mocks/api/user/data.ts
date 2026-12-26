@@ -1,4 +1,4 @@
-import type { User, UserStatus } from "@solid2-void/contract";
+import type { User, UserStatus } from "@/contract";
 
 import { departments } from "../department/data";
 

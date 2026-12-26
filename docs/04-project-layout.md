@@ -1,17 +1,18 @@
 # 04. FE と BE の分け方と、import のエイリアス
 
 2026-12-22 時点（`void` 1.16.0・Vite+ 1.10.0・TypeScript 7.0.2）。
+「import のエイリアス」は 2026-12-26 に見直した（`void` 1.18.1・Vite+ 1.11.1・TypeScript 7.1.2・pnpm 12.30.1）。
 
 ## 結論
 
-| 何を                | どうしたか                                                                                         |
-| ------------------- | -------------------------------------------------------------------------------------------------- |
-| FE                  | `apps/web`。Void を使わない、ただの Vite + Solid の SPA                                            |
-| BE                  | `apps/server`。Void のアプリ。`apps/web` のビルドの出力を `publicDir` として一緒に配る             |
-| デプロイ            | Worker は 1 つ。画面と `/rpc` は同じオリジンなので、CORS は要らない                                |
-| `apps/web` の中     | `~/`（tsconfig の `paths`）。拡張子と `/index` を書かない。例: `~/components/ui/Button`            |
-| BE と契約の中       | `#/`（package.json の `imports`）。置き換え先に `.ts` を書き、拡張子なしで読む。例: `#/rpc/router` |
-| `@` で始まる import | npm のパッケージだけ（`@solid2-void/contract`・`@solidjs/router` など）                            |
+| 何を                       | どうしたか                                                                             |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| FE                         | `apps/web`。Void を使わない、ただの Vite + Solid の SPA                                |
+| BE                         | `apps/server`。Void のアプリ。`apps/web` のビルドの出力を `publicDir` として一緒に配る |
+| デプロイ                   | Worker は 1 つ。画面と `/rpc` は同じオリジンなので、CORS は要らない                    |
+| `apps/*` の `src`          | `~/`（tsconfig の `paths`）。例: `~/components/ui/Button`・`~/rpc/router`              |
+| `apps/*` から `packages/*` | `@/`（tsconfig の `paths`）。例: `@/contract`                                          |
+| `packages/*` の中          | `#/`（package.json の `imports`）。例: `#/shared/constants/HttpMethod`                 |
 
 ## 以前の形
 
@@ -119,21 +120,55 @@ package.json の `imports` は Node の仕組みで、`"#/*": "./src/*"` の `*`
 | `#/` のまま tsconfig の `paths` に移す                                     | 通る       | 落ちる   | Vite が `#` で始まる名前を先に `imports` として解こうとして見つからない |
 | **`~/` を tsconfig の `paths` に書き、Vite は `resolve.tsconfigPaths`**    | **通る**   | **通る** | 開発サーバーでも解決できた。`vp check` の lint・整形も通る              |
 
-`.ts` しかないパッケージなら、`imports` の置き換え先を `"./src/*.ts"` にするだけで、拡張子なしで書ける。`apps/server` と `packages/contract` はこれにした。
+`.ts` しかないパッケージなら、`imports` の置き換え先を `"./src/*.ts"` にするだけで、拡張子なしで書ける。`packages/contract` はこれにした。
 
 ### `~/` を選んだ理由
 
-- `@` で始まる名前は npm のスコープ（`@solid2-void/contract`）と見分けにくい。`~/` なら、先頭の 1 文字で自分のファイルだと分かる
+- `@/` は `packages/` を読むのに使う。`~/` と分けると、アプリの中のファイルか、共有のパッケージかが先頭の 1 文字で分かる
 - Nuxt や React Router（Remix）のひな形も `~/` を使っていて、珍しい書き方ではない
 - 整形（`sortImports`）でも、ライブラリ → `#styled-system`・`~/` → `./` の順にまとまる
 
 webpack の時代の Sass には `@import "~bootstrap"` のように `~` を node_modules の意味に使う書き方があったが、Vite にはない。このリポジトリは Panda で CSS を書くので、ぶつからない。
 
-### `paths` を `apps/web` だけで使う理由
+### `packages/` を `@/` で読む
 
-- **`apps/server`**: Void が生成する `.void/tsconfig.json` を `extends` していて、そこに `void/routes` などの `paths` がある。`paths` は混ざらずに丸ごと上書きされるので、自分の `paths` を書くと Void の分が消える（ai-chat-prac で `paths` をやめた理由と同じ）
-- **`packages/contract`**: `apps/web` と `apps/server` は、契約をビルドせずにソースのまま読む。契約の中で `~/` を使うと、読む側の tsconfig の `paths` で解かれて、web や server の `src` を指してしまう。`imports` はパッケージごとに解かれるので、この心配がない
-- **`#styled-system/*`**: `src` の外（`apps/web/styled-system/`）を指し、Panda の `importMap` もこの名前で `css()` などの呼び出しを探す。生成されるファイルは拡張子付きの `.js` なので、`imports` のままで困らない
+`@/` を自分の `src` の意味で使うひな形（Next.js など）も多い。このリポジトリでは `packages/` の意味にそろえる。
+
+`@/contract` を package.json の依存の名前にできれば、`paths` は要らない。Node の名前の決まりではスコープが空になるので、`"@/contract": "workspace:@solid2-void/contract@*"` と書くと、pnpm が無効な名前（`ERR_PNPM_INVALID_DEPENDENCY_NAME`）として止める。なので tsconfig の `paths` で作る。
+
+- `"@/*"` とまとめず、`"@/contract"` のようにパッケージごとに書く。読んでよいパッケージが分かり、`@/contract/src/...` のように中のファイルを直に読むこともできない
+- パッケージの名前は `@solid2-void/contract` のまま残し、使う側の package.json の `dependencies` にも書いておく。何に依存しているかが分かり、pnpm と Vite+ もここを見る
+- そのままだと `@solid2-void/contract` でも読めてしまうので、lint（`no-restricted-imports`）で止めて `@/` にそろえる
+
+### `apps/server` の `paths` は Void の分も写す
+
+Void が生成する `.void/tsconfig.json` にも `paths` があり、`apps/server/tsconfig.json` はそれを `extends` している。`paths` は混ざらずに丸ごと上書きされるので、自分の `paths` を書くと Void の分が消える。そこで、Void の分も一緒に書く。
+
+```jsonc
+"paths": {
+  "~/*": ["./src/*"],
+  "@/contract": ["../../packages/contract/src/index.ts"],
+  "void/routes": ["./.void/routes.d.ts"] // Void の分
+}
+```
+
+今は `void/routes` の 1 つだけなので、この手間は小さい。Void の機能を足すと、生成される `paths` も増える。
+
+| 足すもの      | 増える `paths`                    |
+| ------------- | --------------------------------- |
+| DB（Drizzle） | `void/db`・`@schema`・`@schema/*` |
+| キュー        | `void/queues`                     |
+| 認証          | `@auth-schema`                    |
+
+足したら `.void/tsconfig.json` を見て写す。写し忘れると、その型が見つからないか、広い型に戻る。この手間を避けるなら、`apps/server` だけ package.json の `imports`（`#/`）に戻す。
+
+### `packages/` の中は `#/` のままにする理由
+
+`apps/web` と `apps/server` は、契約をビルドせずにソースのまま読む。契約の中で `~/` を使うと、型チェックは読む側の tsconfig の `paths` で解くので、web や server の `src` を指してしまう。
+
+`imports` は、そのファイルがあるパッケージの package.json で解かれる。誰から読まれても自分の `src` を指すので、共有するパッケージに向いている。
+
+`#styled-system/*` も `imports` のままにした。`src` の外（`apps/web/styled-system/`）を指し、Panda の `importMap` もこの名前で `css()` などの呼び出しを探すためだ。
 
 ## 確かめたこと
 
